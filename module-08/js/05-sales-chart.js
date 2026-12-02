@@ -4,26 +4,24 @@
  * Підключи Chart.js в index.html через CDN.
  * Масиви sales змінювати не потрібно.
  *
- * Базова робота бібліотеки
- * 1. Створи `new Chart(canvasEl, config)`: type "bar",
- *    labels, один dataset із назвою "Кількість продажів", values і кольором
- *    "#36a2eb". Для осі y встанови beginAtZero: true.
  *
  * Додавання даних з колекції та їх зміна.
  * 1. Реалізуй getChartData(period). Через map() і деструктуризацію створи
  *    масиви labels та values із sales[period] і поверни { labels, values }.
- * 2. Для period "week" створи `new Chart(canvasEl, config)`: type "bar",
+ *
+ * 2. Отримай дані з getChartData для періоду "week" та за деструктуризуй labels та values,
+ *    створи `new Chart(canvasEl, config)`: type "bar",
  *    labels, один dataset із назвою "Кількість продажів", values і кольором
  *    "#36a2eb". Для осі y встанови beginAtZero: true.
- * 3. Одним click-обробником periodsEl перемикай період за data-period.
- *    Онови salesChart.data.labels, salesChart.data.datasets[0].data набору й виклич salesChart.update().
- * 4. Перенеси клас is-active на вибрану кнопку та покажи в summaryEl
- *    "Продажів за період: N".
- * 5. Створи функцію calcTotal(values) яка буде підраховувати суму value і виводити значення
- * в .js-chart-summary в форматі `Продажів за період: [сума]`
  *
- * Перевірка: тиждень показує 5 стовпчиків і суму 76; місяць — 4 стовпчики
- * і суму 356; клік між кнопками нічого не змінює.
+ * 3. Одним click-обробником на periodsEl перемикай період за data-period.
+ *    Для цього отримай дані функцією getChartData передавши в неї значення data-period з натиснутої кнопки
+ *    Онови salesChart.data.labels, salesChart.data.datasets[0].data набору й виклич salesChart.update().
+ *
+ * 4. Перенеси клас is-active на вибрану кнопку.
+ *
+ * 5. Створи функцію calcTotal(values) яка буде підраховувати суму value і виводити значення
+ * в .js-chart-summary в форматі `Продажів за період: [сума]`.
  */
 
 const sales = {
