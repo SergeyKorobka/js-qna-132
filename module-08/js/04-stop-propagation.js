@@ -15,3 +15,12 @@ const cardEl = document.querySelector('.js-card');
 const buyButtonEl = document.querySelector('.js-buy');
 
 // Додай два обробники та зупини спливання в потрібному місці.
+
+cardEl.addEventListener('click', e => {
+  console.log('Відкриваємо товар');
+});
+
+buyButtonEl.addEventListener('click', e => {
+  e.stopPropagation();
+  console.log('Товар додано в кошик');
+});

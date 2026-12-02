@@ -45,3 +45,76 @@ const canvasEl = document.querySelector('#sales-chart');
 const summaryEl = document.querySelector('.js-chart-summary');
 
 // Створи діаграму, початковий підсумок і делегований обробник.
+
+function getChartData(period) {
+  const labels = sales[period].map(({ label }) => label);
+  const values = sales[period].map(({ value }) => value);
+
+  return { labels, values };
+}
+
+const { labels, values } = getChartData('week');
+
+const config = {
+  type: 'bar',
+  data: {
+    labels,
+    datasets: [
+      {
+        label: 'Кількість продажів',
+        data: values,
+        backgroundColor: '#36a2eb',
+      },
+    ],
+  },
+  options: {
+    scales: {
+      y: {
+        beginAtZero: true,
+      },
+    },
+  },
+};
+
+const chart = new Chart(canvasEl, config);
+
+periodsEl.addEventListener('click', e => {
+  if (e.target.nodeName !== 'BUTTON') return;
+  const button = e.target;
+
+  const action = button.getAttribute('data-period');
+
+  const { labels, values } = getChartData(action);
+
+  chart.data.labels = labels;
+  chart.data.datasets[0].data = values;
+  chart.update();
+
+  const activeBtn = document.querySelector('.is-active');
+
+  if (activeBtn) {
+    activeBtn.classList.remove('is-active');
+  }
+
+  button.classList.add('is-active');
+  summaryEl.textContent = `Продажів за період: ${calcTotal(values)}`;
+});
+
+function calcTotal(values) {
+  return values.reduce((acc, value) => acc + value, 0);
+}
+
+summaryEl.textContent = `Продажів за період: ${calcTotal(values)}`;
+
+modalBtn.addEventListener('click', () => {
+  // modal + is-open
+
+  window.addEventListener('keydown', () => {
+    // якщо клік на esc
+    // modal - is-open
+  });
+});
+
+modalCloseBtn.addEventListener('click', () => {
+  // modal - is-open
+});

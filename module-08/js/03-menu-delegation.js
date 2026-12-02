@@ -9,3 +9,15 @@
 const menuEl = document.querySelector('.js-menu');
 
 // Додай делегування.
+
+menuEl.addEventListener('click', e => {
+  if (e.target.nodeName !== 'BUTTON') return;
+  const button = e.target;
+
+  const activeBtn = menuEl.querySelector('.is-active');
+  if (activeBtn) {
+    activeBtn.classList.remove('is-active');
+  }
+
+  button.classList.add('is-active');
+});

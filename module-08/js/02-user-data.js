@@ -8,3 +8,7 @@
 // Деструктуризуй об'єкт і виведи три значення.
 
 const user = { name: 'Олена', email: 'olena@example.com' };
+
+const { name: userName, email, role = 'guest' } = user;
+
+console.log(userName);

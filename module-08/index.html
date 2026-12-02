@@ -116,7 +116,9 @@
   <body>
     <!-- 01-target-button -->
     <!-- <div class="js-actions">
-      <button type="button" data-action="save">Зберегти</button>
+      <button type="button" data-action="save">
+        <span style="color: red">Збере</span>гти
+      </button>
       <button type="button" data-action="delete">Видалити</button>
     </div> -->
 
@@ -134,7 +136,7 @@
     </article> -->
 
     <!-- 05-sales-chart -->
-    <!-- <section class="chart-wrapper">
+    <section class="chart-wrapper">
       <div class="periods js-periods">
         <button type="button" data-period="week" class="is-active">
           Тиждень
@@ -143,13 +145,15 @@
       </div>
       <p class="js-chart-summary"></p>
       <canvas id="sales-chart"></canvas>
-    </section> -->
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- Увімкніть лише один навчальний файл за раз. -->
     <!-- <script src="./js/01-target-button.js" type="module"></script> -->
     <!-- <script src="./js/02-user-data.js" type="module"></script> -->
     <!-- <script src="./js/03-menu-delegation.js" type="module"></script> -->
     <!-- <script src="./js/04-stop-propagation.js" type="module"></script> -->
-    <!-- <script src="./js/05-sales-chart.js" type="module"></script> -->
+    <script src="./js/05-sales-chart.js" type="module"></script>
   </body>
 </html>
