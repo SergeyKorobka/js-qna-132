@@ -10,7 +10,8 @@ formEl.addEventListener('submit', handleSearch);
 function handleSearch(event) {
   event.preventDefault();
 
-  const query = event.currentTarget.elements.query.value.trim();
+  const formData = new FormData(event.currentTarget);
+  const query = formData.get('query').trim();
 
   if (query === '') {
     messageEl.textContent = 'Введіть назву товару';

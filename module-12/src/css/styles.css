@@ -96,6 +96,14 @@ button:disabled {
   font-weight: 600;
 }
 
+.message:not(:empty) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 0;
+  background: #f4f7fb;
+}
+
 .product-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
